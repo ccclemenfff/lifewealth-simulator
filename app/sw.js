@@ -1,6 +1,7 @@
-const cacheName = "lifewealth-app-v2";
+const cacheName = "lifewealth-app-v3";
 const files = [
-  "./", "./index.html", "./styles.css", "./main.mjs", "./finance.mjs",
+  "./", "./index.html", "./story.html", "./styles.css", "./sandbox.css",
+  "./main.mjs", "./finance.mjs", "./sandbox.mjs", "./sandbox-ui.mjs",
   "./journey.mjs", "./assets/wukang-road.webp", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png",
 ];

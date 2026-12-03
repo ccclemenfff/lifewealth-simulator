@@ -1,0 +1,62 @@
+section h2 { font-size: 1.16rem; }
+.life-overview {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .46fr);
+  overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--paper);
+  min-height: 285px;
+}
+.life-now { padding: clamp(20px, 4vw, 42px); min-width: 0; }
+.life-now h1 { font-size: clamp(2.6rem, 6vw, 4.65rem); line-height: 1; font-weight: 650; letter-spacing: -.065em; }
+.life-now .route-name { color: var(--accent); margin-bottom: 10px; font-size: .92rem; font-weight: 690; overflow-wrap: anywhere; }
+.life-now .lead { color: var(--muted); line-height: 1.6; margin: 12px 0 16px; }
+.life-now .lead strong { color: var(--ink); }
+.positions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 7px 12px; margin: 18px 0; }
+.positions > div { border-top: 1px solid var(--line); padding-top: 9px; }
+.positions dt { color: var(--muted); font-size: .85rem; }
+.positions dd { margin: 5px 0 0; font-weight: 630; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.life-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.life-actions .primary { width: auto; text-align: center; min-width: 116px; }
+.life-actions .utility { min-height: 48px; color: var(--ink); }
+.overview-art { position: relative; min-width: 0; background: #555c49; }
+.overview-art img { display: block; position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 57% center; }
+.feedback { color: var(--muted); margin: 12px 0 0; line-height: 1.6; font-size: .93rem; }
+.feedback:empty { margin: 0; }
+.life-grid { display: grid; grid-template-columns: minmax(0, 1.68fr) minmax(230px, 1fr); gap: clamp(20px, 4vw, 52px); margin-top: 27px; }
+.life-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 48px; margin-bottom: 5px; }
+.life-heading span { color: var(--muted); font-size: .82rem; }
+.line-list { padding: 0; list-style: none; }
+.line-list li { border-top: 1px solid var(--line); min-height: 48px; display: grid; grid-template-columns: 69px minmax(0,1fr) auto; align-items: center; gap: 10px; }
+.line-list .line-year { color: var(--muted); font-size: .88rem; white-space: nowrap; }
+.line-list .line-name { overflow-wrap: anywhere; padding: 9px 0; }
+.line-list .text-action { min-height: 44px; padding: 0 5px; }
+.line-list li.route-line { grid-template-columns: minmax(0,1fr) auto; }
+.route-line .line-name small { color: var(--muted); display: block; margin-top: 3px; }
+.empty { padding: 14px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .94rem; line-height: 1.6; }
+.shortcuts { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.goal-list { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr)); gap: 14px; margin-top: 16px; }
+.goal-card { display: flex; flex-direction: column; gap: 9px; }
+.goal-card h2 { overflow-wrap: anywhere; }
+.goal-card .goal-date { color: var(--muted); font-size: .88rem; }
+.goal-card .goal-value { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.goal-card progress { width: 100%; height: 8px; accent-color: var(--olive); }
+.goal-card .text-action { width: fit-content; min-height: 38px; }
+.editor-error { color: var(--accent); line-height: 1.5; margin-bottom: 8px; }
+.editor-error:empty { display: none; }
+#editor-fields .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+#editor-fields .preset-row { display: flex; gap: 6px; flex-wrap: wrap; }
+#editor-fields .preset-row button { font-size: .83rem; min-height: 38px; }
+.tab-future { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 10px; }
+.ledger-buttons { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; }
+.gap-label { color: var(--accent); }
+#editor-remove { margin-top: 6px; }
+@media (max-width: 690px) {
+  .app-nav button { width: 25%; }
+  .life-overview { grid-template-columns: minmax(0, 1fr); }
+  .overview-art { min-height: 105px; grid-row: 1; }
+  .overview-art img { object-position: center 46%; }
+  .life-now { padding: 18px 15px; }
+  .life-grid { grid-template-columns: minmax(0,1fr); gap: 14px; margin-top: 22px; }
+  .life-actions { gap: 8px; }
+  .life-actions .primary { flex: 1 0 auto; }
+  .life-actions .utility { flex: 1 0 auto; }
+  .line-list li { grid-template-columns: 52px minmax(0,1fr) auto; gap: 7px; }
+}

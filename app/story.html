@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="description" content="一年一年往前走，在决定改变人生之前，先走一遍。">
+  <title>财务人生沙盘</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./main.mjs"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner wrap">
+      <button class="brand" type="button" data-go="journey" aria-label="财务人生沙盘，返回旅程">
+        <img src="./icons/icon-192.png" alt="" width="36" height="36">
+        <span>财务人生沙盘</span>
+      </button>
+      <nav class="app-nav" aria-label="应用导航">
+        <button type="button" data-go="journey" aria-current="page">旅程</button>
+        <button type="button" data-go="ledger">账本</button>
+        <button type="button" data-go="risk">风险测试</button>
+      </nav>
+      <button type="button" class="utility" data-dialog="new">新一局</button>
+    </div>
+  </header>
+
+  <main class="wrap app-content">
+    <section id="journey" aria-label="人生旅程">
+      <div class="journey-layout">
+        <div>
+          <article class="scene" id="scene"></article>
+          <div id="status" class="status" aria-live="polite"></div>
+        </div>
+        <aside class="journey-rail" aria-label="当前状态与路线">
+          <section class="glance" id="glance" aria-label="当前财务"></section>
+          <section class="timeline" aria-labelledby="timeline-title">
+            <div class="timeline-heading"><h2 id="timeline-title">走过的路</h2><span id="save-state">本机存档</span></div>
+            <ol id="timeline-list"></ol>
+            <div id="alternate"></div>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <section id="ledger" aria-labelledby="ledger-title" hidden>
+      <header class="section-intro"><h1 id="ledger-title">账本</h1><p>查看已经结算的年份。</p></header>
+      <article class="paper" id="ledger-content"></article>
+    </section>
+
+    <section id="risk" aria-labelledby="risk-title" hidden>
+      <header class="section-intro"><h1 id="risk-title">风险测试</h1><p>让目前的路线经历同一批市场情景。</p></header>
+      <div id="risk-content"></div>
+    </section>
+    <footer class="credit"><a href="./">进入自由沙盘</a> · <a href="https://commons.wikimedia.org/wiki/File:Wukang_Road_in_2025.jpg">街景 · RunningTurtle8964</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 缩放与调色</footer>
+  </main>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="editor-form">
+      <div class="dialog-heading">
+        <h2 id="editor-title"></h2>
+        <button class="utility" type="button" id="cancel-edit">取消</button>
+      </div>
+      <p id="editor-note" class="muted"></p>
+      <div id="editor-fields"></div>
+      <button type="submit" class="primary" id="editor-action"></button>
+    </form>
+  </dialog>
+</body>
+</html>

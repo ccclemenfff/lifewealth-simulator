@@ -1,74 +1,71 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="theme-color" content="#f6f3eb">
-  <meta name="page-type" content="software">
-  <meta name="site-kind" content="gaming">
-  <meta name="description" content="一年一年往前走，在决定改变人生之前，先走一遍。">
+  <meta name="description" content="安排自己的人生时间线，年年续走，比较不同选择的代价。">
   <title>财务人生沙盘</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./main.mjs"></script>
+  <link rel="stylesheet" href="./sandbox.css">
+  <script type="module" src="./sandbox-ui.mjs"></script>
 </head>
 <body>
   <header class="app-header">
     <div class="header-inner wrap">
-      <button class="brand" type="button" data-go="journey" aria-label="财务人生沙盘，返回旅程">
-        <img src="./icons/icon-192.png" alt="" width="36" height="36">
-        <span>财务人生沙盘</span>
+      <button class="brand" type="button" data-panel="timeline" aria-label="财务人生沙盘，打开时间线">
+        <img src="./icons/icon-192.png" alt="" width="36" height="36"><span>财务人生沙盘</span>
       </button>
       <nav class="app-nav" aria-label="应用导航">
-        <button type="button" data-go="journey" aria-current="page">旅程</button>
-        <button type="button" data-go="ledger">账本</button>
-        <button type="button" data-go="risk">风险测试</button>
+        <button type="button" data-panel="timeline" aria-current="page">时间线</button>
+        <button type="button" data-panel="goals">目标</button>
+        <button type="button" data-panel="ledger">账本</button>
+        <button type="button" data-panel="risk">推演</button>
       </nav>
-      <button type="button" class="utility" data-dialog="new">新一局</button>
+      <button type="button" class="utility" data-dialog="opening">开局设定</button>
     </div>
   </header>
-
   <main class="wrap app-content">
-    <section id="journey" aria-label="人生旅程">
-      <div class="journey-layout">
-        <div>
-          <article class="scene" id="scene"></article>
-          <div id="status" class="status" aria-live="polite"></div>
-        </div>
-        <aside class="journey-rail" aria-label="当前状态与路线">
-          <section class="glance" id="glance" aria-label="当前财务"></section>
-          <section class="timeline" aria-labelledby="timeline-title">
-            <div class="timeline-heading"><h2 id="timeline-title">走过的路</h2><span id="save-state">本机存档</span></div>
-            <ol id="timeline-list"></ol>
-            <div id="alternate"></div>
-          </section>
-        </aside>
+    <section id="timeline" aria-label="时间线">
+      <article class="life-overview" id="life-overview"></article>
+      <p id="year-feedback" class="feedback" role="status"></p>
+      <div class="life-grid">
+        <section class="life-column" aria-labelledby="scheduled-title">
+          <div class="life-heading"><h2 id="scheduled-title">接下来的决定</h2><button class="utility" type="button" data-dialog="decision">安排决定</button></div>
+          <div id="schedule"></div>
+        </section>
+        <section class="life-column" aria-labelledby="roads-title">
+          <div class="life-heading"><h2 id="roads-title">路线与存档</h2><span id="storage-caption"></span></div>
+          <div id="routes"></div>
+        </section>
       </div>
     </section>
-
-    <section id="ledger" aria-labelledby="ledger-title" hidden>
-      <header class="section-intro"><h1 id="ledger-title">账本</h1><p>查看已经结算的年份。</p></header>
-      <article class="paper" id="ledger-content"></article>
+    <section id="goals" hidden aria-labelledby="goals-title">
+      <header class="section-intro"><h1 id="goals-title">我的目标</h1><p>给未来想做的事定个期限，走着看进度。</p></header>
+      <button class="utility" type="button" data-dialog="goal">添加目标</button>
+      <div id="goal-list" class="goal-list"></div>
     </section>
-
-    <section id="risk" aria-labelledby="risk-title" hidden>
-      <header class="section-intro"><h1 id="risk-title">风险测试</h1><p>让目前的路线经历同一批市场情景。</p></header>
+    <section id="ledger" hidden aria-labelledby="ledger-title">
+      <header class="section-intro"><h1 id="ledger-title">年度账本</h1><p>查看某一年是怎么走过来的。</p></header>
+      <article id="ledger-content" class="paper"></article>
+    </section>
+    <section id="risk" hidden aria-labelledby="risk-title">
+      <header class="section-intro"><h1 id="risk-title">情景推演</h1><p>把已经安排的决定放进同样的假设市场与人生事件里试一遍。</p></header>
       <div id="risk-content"></div>
     </section>
-    <footer class="credit"><a href="https://commons.wikimedia.org/wiki/File:Wukang_Road_in_2025.jpg">街景 · RunningTurtle8964</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 缩放与调色</footer>
+    <footer class="credit"><a href="./story.html">体验课堂示例</a> · <a href="https://commons.wikimedia.org/wiki/File:Wukang_Road_in_2025.jpg">街景 · RunningTurtle8964</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 缩放与调色</footer>
   </main>
-
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="editor-form">
-      <div class="dialog-heading">
-        <h2 id="editor-title"></h2>
-        <button class="utility" type="button" id="cancel-edit">取消</button>
-      </div>
+      <div class="dialog-heading"><h2 id="editor-title"></h2><button class="utility" type="button" data-close>取消</button></div>
       <p id="editor-note" class="muted"></p>
       <div id="editor-fields"></div>
+      <p id="editor-error" class="editor-error" role="alert"></p>
       <button type="submit" class="primary" id="editor-action"></button>
+      <button type="button" class="text-action" id="editor-remove" hidden>移除</button>
     </form>
   </dialog>
 </body>
