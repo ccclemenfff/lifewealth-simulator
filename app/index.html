@@ -1,10 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-type="software">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#f4f7f5">
-  <meta name="description" content="沿着一条年龄轴，推演买房、退休和人生变化对你的财务计划有什么影响。">
+  <meta name="theme-color" content="#f6f3eb">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="description" content="一年一年往前走，在决定改变人生之前，先走一遍。">
   <title>财务人生沙盘</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon-192.png" type="image/png">
@@ -14,87 +16,59 @@
 </head>
 <body>
   <header class="app-header">
-    <div class="header-inner">
-      <div class="wordmark">
-        <img src="./icons/icon-192.png" alt="" width="38" height="38">
+    <div class="header-inner wrap">
+      <button class="brand" type="button" data-go="journey" aria-label="财务人生沙盘，返回旅程">
+        <img src="./icons/icon-192.png" alt="" width="36" height="36">
         <span>财务人生沙盘</span>
-      </div>
-      <span class="currency">人民币演示</span>
+      </button>
+      <nav class="app-nav" aria-label="应用导航">
+        <button type="button" data-go="journey" aria-current="page">旅程</button>
+        <button type="button" data-go="ledger">账本</button>
+        <button type="button" data-go="risk">风险测试</button>
+      </nav>
+      <button type="button" class="utility" data-dialog="new">新一局</button>
     </div>
   </header>
-  <main class="app-content">
-    <section id="plan" aria-labelledby="plan-title">
-      <div class="page-heading">
+
+  <main class="wrap app-content">
+    <section id="journey" aria-label="人生旅程">
+      <div class="journey-layout">
         <div>
-          <p class="eyebrow">我的计划</p>
-          <h1 id="plan-title"><span id="retirement-age">50</span> 岁退休</h1>
+          <article class="scene" id="scene"></article>
+          <div id="status" class="status" aria-live="polite"></div>
         </div>
-        <button class="button secondary" data-editor="plan">编辑计划</button>
-      </div>
-      <div class="plan-grid">
-        <div class="plan-primary">
-          <article class="overview">
-            <p id="overview-label" class="overview-label"></p>
-            <p id="overview-amount" class="overview-amount"></p>
-            <p id="overview-note" class="overview-note"></p>
-            <canvas id="curve" aria-label="零实际收益情景下的可动用资产，从起始年龄到首次缺口或规划终点。" role="img"></canvas>
-            <div class="curve-labels" aria-hidden="true"><span id="curve-start"></span><span id="curve-end"></span></div>
-          </article>
-          <button class="button primary risk-cta" data-go="risk">测测这个计划稳不稳</button>
-        </div>
-        <article class="surface timeline">
-          <div class="section-heading">
-            <h2>人生时间轴</h2>
-            <button class="button text-button" data-editor="event">试一个变化</button>
-          </div>
-          <div id="timeline"></div>
-        </article>
+        <aside class="journey-rail" aria-label="当前状态与路线">
+          <section class="glance" id="glance" aria-label="当前财务"></section>
+          <section class="timeline" aria-labelledby="timeline-title">
+            <div class="timeline-heading"><h2 id="timeline-title">走过的路</h2><span id="save-state">本机存档</span></div>
+            <ol id="timeline-list"></ol>
+            <div id="alternate"></div>
+          </section>
+        </aside>
       </div>
     </section>
 
     <section id="ledger" aria-labelledby="ledger-title" hidden>
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">零实际收益情景</p>
-          <h1 id="ledger-title">年度账本</h1>
-        </div>
-      </div>
-      <article class="surface">
-        <div class="section-heading">
-          <label class="year-picker">查看年龄 <select id="ledger-age"></select></label>
-        </div>
-        <dl id="ledger-values" class="ledger-values"></dl>
-        <p id="ledger-stop" class="note"></p>
-      </article>
+      <header class="section-intro"><h1 id="ledger-title">账本</h1><p>查看已经结算的年份。</p></header>
+      <article class="paper" id="ledger-content"></article>
     </section>
 
     <section id="risk" aria-labelledby="risk-title" hidden>
-      <div class="page-heading">
-        <div>
-          <p class="eyebrow">10 条人民币假设情景</p>
-          <h1 id="risk-title">风险测试</h1>
-        </div>
-      </div>
-      <div id="risk-result" aria-live="polite"></div>
+      <header class="section-intro"><h1 id="risk-title">风险测试</h1><p>让目前的路线经历同一批市场情景。</p></header>
+      <div id="risk-content"></div>
     </section>
+    <footer class="credit"><a href="https://commons.wikimedia.org/wiki/File:Wukang_Road_in_2025.jpg">街景 · RunningTurtle8964</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 缩放与调色</footer>
   </main>
-  <nav class="app-nav" aria-label="应用导航">
-    <button data-go="plan" aria-current="page">计划</button>
-    <button data-go="ledger">年度账本</button>
-    <button data-go="risk">风险测试</button>
-  </nav>
 
   <dialog id="editor" aria-labelledby="editor-title">
     <form id="editor-form">
-      <div class="section-heading">
+      <div class="dialog-heading">
         <h2 id="editor-title"></h2>
-        <button id="cancel-edit" class="button text-button" type="button">取消</button>
+        <button class="utility" type="button" id="cancel-edit">取消</button>
       </div>
-      <p class="note" id="editor-note"></p>
+      <p id="editor-note" class="muted"></p>
       <div id="editor-fields"></div>
-      <p class="form-error" id="editor-error" role="alert"></p>
-      <button class="button primary" type="submit">保存并重算</button>
-      <button class="button text-button" id="remove-event" type="button" hidden>移除这项变化</button>
+      <button type="submit" class="primary" id="editor-action"></button>
     </form>
   </dialog>
 </body>

@@ -22,7 +22,7 @@ export function annualPayment(principal, rate, term) {
 }
 
 export function cashFlows(plan) {
-  const { home, shock, event } = plan;
+  const { home, shock, event, adjustments = [] } = plan;
   const payment = annualPayment(home.price - home.down, home.annualRate, home.term);
   let debt = 0;
   return Array.from({ length: plan.endAge - plan.startAge + 1 }, (_, offset) => {
@@ -37,12 +37,14 @@ export function cashFlows(plan) {
     const income = age < plan.retirementAge ? plan.salary : 0;
     const incomeLoss = age === shock.age ? Math.min(income, shock.loss) : 0;
     const pension = age >= plan.pensionAge ? plan.pension : 0;
-    const livingCosts = plan.livingCosts - (age === shock.age ? shock.savings : 0);
+    const events = adjustments.filter((adjustment) => adjustment.age === age);
+    if (event?.age === age) events.push(event);
+    const eventTotal = (kind) => events.reduce((total, entry) => total + (entry.kind === kind ? entry.amount : 0), 0);
+    const livingCosts = Math.max(0, plan.livingCosts - (age === shock.age ? shock.savings : 0) - eventTotal("saving"));
     const housingCosts = ownsHome ? plan.maintenance : plan.rent;
     const downPayment = buysToday ? home.down : 0;
-    const eventAmount = event?.age === age ? event.amount : 0;
-    const extraExpense = event?.kind === "expense" ? eventAmount : 0;
-    const extraIncome = event?.kind === "income" ? eventAmount : 0;
+    const extraExpense = eventTotal("expense");
+    const extraIncome = eventTotal("income");
     return {
       age, income, incomeLoss, pension, extraIncome, livingCosts, housingCosts,
       downPayment, mortgage, extraExpense, debt,

@@ -1,12 +1,13 @@
-const cacheName = "lifewealth-app-v1";
+const cacheName = "lifewealth-app-v2";
 const files = [
   "./", "./index.html", "./styles.css", "./main.mjs", "./finance.mjs",
-  "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
+  "./journey.mjs", "./assets/wukang-road.webp", "./manifest.webmanifest",
+  "./icons/icon-192.png", "./icons/icon-512.png",
 ];
 const urls = new Set(files.map((path) => new URL(path, self.registration.scope).href));
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(files)));
+  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(files)).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (event) => {
